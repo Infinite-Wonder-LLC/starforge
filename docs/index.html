@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python guide · Infinite Wonder</title><link rel="stylesheet" href="/starforge/style.css">
+<meta property="og:image" content="https://infinite-wonder-llc.github.io/starforge/garden.png"></head>
+<body><header><a class="brand" href="/starforge/"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#90e5ff" d="M0 13h4V9h6v4H5v6h5v-4h4v-4h4V7h9v4h4v10h-4v4h-8v-4h-4v-4h4v2h6v-6h-5v4h-4v4h-4v4H4v-4H0z"/><path fill="#ffd890" d="M12 0h3v3h3v3h-3v3h-3V6H9V3h3z"/></svg>Starforge Drift</a>
+<nav><a href="/">Studio</a><a href="/starforge/demo/">Demos</a><a href="/starforge/docs/">Python guide</a><a href="https://github.com/Infinite-Wonder-LLC/starforge">GitHub ↗</a></nav></header>
+<main><article class="reading intro"><small>Python CDK walkthrough</small><h1>From flash to thunder</h1>
+<p>The Python CDK authors scene data. The engine reads the exported data and plays the scene. You can follow this example in a browser without installing anything.</p>
+<h2>1. Observe the delay</h2><p>The scene contains two quick lightning flashes. <a href="https://infinite-wonder-llc.github.io/emberwatch/">Open the demo</a> and choose <strong>Storm</strong> with sound enabled. Listen for the gap between a flash and its thunder.</p>
+<h2>2. Find the event</h2><p>In <a href="https://github.com/Infinite-Wonder-LLC/emberwatch/blob/da3e7cd44ae6d5bc364262508caf8593ecf4921b/author/frostlight.py#L263-L274">seasons()</a>, these arguments to <code>b.seasonal_effects</code> schedule the flashes and name the sound event.</p>
+<pre><code>flashes=[38.4, 43.6],
+thunder_event="storm.thunder",
+thunder_delay=0.85,</code></pre>
+<p>The times are seconds into the cycle. The first thunder follows at 39.25 seconds. The <a href="https://github.com/Infinite-Wonder-LLC/emberwatch/blob/da3e7cd44ae6d5bc364262508caf8593ecf4921b/author/frostlight.py#L309-L359">soundtrack setup</a> connects that event to audio.</p>
+<h2>3. Change one value</h2><p>With SDK access, set <code>thunder_delay</code> to <code>1.5</code>, regenerate the scene and reload the build. The first thunder should now sound at 39.9 seconds. The flashes stay at the same times.</p>
+<p>The public player uses prebuilt data. Rebuilding requires the Starforge SDK and engine tools. <a href="https://github.com/Infinite-Wonder-LLC/emberwatch/blob/da3e7cd44ae6d5bc364262508caf8593ecf4921b/BUILD.md">Read the build notes</a>.</p>
+<a href="/starforge/api/">Explore more CDK calls →</a></article></main>
+<footer><a href="/">Infinite Wonder LLC</a><a href="/starforge/api/">CDK reference</a><a href="https://github.com/Infinite-Wonder-LLC">GitHub organization ↗</a></footer></body></html>
